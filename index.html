@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Major and College Assistance AI Project</title>
+<title>Major and College Assistance: transfer planner and major tracker</title>
+<meta name="description" content="Free transfer planner and major tracker. See which IGETC, major and minor requirements your community college courses already meet, from Orange Coast College to UC Berkeley Applied Mathematics.">
+<link rel="canonical" href="https://tpshadow11.github.io/major-college-assistance-ai/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Major and College Assistance AI Project">
+<meta property="og:title" content="Major and College Assistance: transfer planner and major tracker">
+<meta property="og:description" content="Free transfer planner and major tracker. See which IGETC, major and minor requirements your community college courses already meet, from Orange Coast College to UC Berkeley Applied Mathematics."><meta property="og:url" content="https://tpshadow11.github.io/major-college-assistance-ai/"><meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5fe0'/%3E%3Cpath d='M8 17l5 5 11-12' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Major and College Assistance AI Project","alternateName":["Major and College Assistance","Major and College Tracker"],"url":"https://tpshadow11.github.io/major-college-assistance-ai/","description":"Free transfer planner and major tracker. See which IGETC, major and minor requirements your community college courses already meet, from Orange Coast College to UC Berkeley Applied Mathematics.","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Troy Pham","url":"https://tpshadow11.github.io/"}}</script>
 <meta name="claude:search" content="A semester-by-semester planner for transfer students going from Orange Coast College to UC Berkeley. It covers IGETC, the Mathematics AS-T and the Berkeley Applied Mathematics major (Data Science cluster) with EECS and Data Science minors. Add courses and the page shows which requirement each fills and what is open. Also called a degree audit, transfer planner or gradtrak.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
@@ -34,7 +41,7 @@ header{padding:22px max(20px,2.4vw) 20px;border-bottom:1px solid var(--line)}
 <header>
  <div class="top"><b>Major and College Assistance AI Project</b><span id="save" role="status">Opening your plan</span>
   <select id="plan" aria-label="Plan"></select><button class="b" id="plans">Plans</button><button class="b" id="undo" disabled>Undo</button></div>
- <h1 id="verdict">Opening your plan</h1><p class="sub" id="detail"></p>
+ <h1 id="verdict">Plan your transfer and track your major</h1><p class="sub" id="detail">Add your college courses and see which transfer, major and minor requirements they already meet.</p>
  <div class="meters" id="meters"></div>
  <div class="key"><span><i style="background:var(--dim)"></i>Completed</span><span><i style="background:color-mix(in srgb,var(--dim) 38%,var(--bg))"></i>Planned</span><span><i style="background:var(--line)"></i>Still open</span></div>
 </header>
@@ -74,6 +81,16 @@ button.req:hover{background:var(--pane)}
 <div id="tabs"><button data-tab="a" aria-pressed="false">Requirements</button><button data-tab="s" aria-pressed="true">Semesters</button></div>
 <main class="s" id="main"><section id="reqs" aria-label="Requirements"></section>
 <section id="board"><div class="bh"><h2>Semesters</h2><button class="b" id="copy">Copy plan for an advisor</button><button class="b" id="addterm">Add semester</button></div><div id="terms"></div></section></main>
+<style>
+.new #meters,.new .key,.new #tabs,.new #reqs,.new .bh,.new #undo,.new #plans,.new #save{display:none}.new main{display:block}.new #board{position:static;max-height:none;padding:28px max(20px,2.4vw)}.new .empty{padding:0;max-width:62ch}
+.about{border-top:1px solid var(--line);background:var(--pane);padding:36px max(20px,2.4vw) 44px}.about>div{max-width:1100px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:28px 48px}.about h2{font-size:20px;margin-bottom:6px}.about p{font-size:16px;color:var(--dim)}.about p+p{margin-top:10px}
+</style>
+<footer class="about"><div>
+<section><h2>What this planner does</h2><p>Major and College Assistance is a free college tracker for transfer students. It matches the courses you list to IGETC areas, major requirements and minor requirements, then shows what is still open. It also applies the rules on sharing a course between a major and its minors.</p></section>
+<section><h2>Schools and majors covered</h2><p>Right now it covers one route: Orange Coast College to UC Berkeley, Applied Mathematics with the Data Science cluster. The EECS and Data Science minors are optional. Other colleges and majors are not covered yet.</p></section>
+<section><h2>Your plan stays with you</h2><p>There is no account. Your plan is saved in this browser only, and you can copy a backup to move it to another device.</p></section>
+<section><h2>Check with an advisor</h2><p>Requirements come from ASSIST and department pages, read in December 2026, and they change. This is an independent student project, not an official tool of either school.</p><p>Made by <a href="https://tpshadow11.github.io/">Troy Pham</a>. <a href="https://github.com/tpshadow11/major-college-assistance-ai">Source code</a></p></section>
+</div></footer>
 <style>
 dialog{width:min(560px,calc(100vw - 24px));max-height:min(760px,calc(100dvh - 24px));border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:0}dialog::backdrop{background:#0009}
 .dl{padding:20px;display:grid;gap:14px}.dl h2{font-size:23px;line-height:1.15;padding-right:70px}.dl>.close{position:absolute;right:14px;top:14px}

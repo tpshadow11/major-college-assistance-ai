@@ -85,9 +85,10 @@ function render(){
   $('#plan').innerHTML=ids.map(i=>`<option value="${esc(i)}"${i===S.set.active?' selected':''}>${esc(S.plans[i].name)}</option>`).join('');
   $('#plan').hidden=ids.length<2;
   const p=plan();
+  document.body.classList.toggle('new',ready&&!p);
   if(!p){ if(!ready)return;
-    $('#verdict').textContent='No plan yet';$('#detail').textContent='';$('#meters').innerHTML='';$('#reqs').innerHTML='';
-    $('#terms').innerHTML='<div class="empty"><h3>Plan from community college to a Berkeley degree</h3><p>Add your courses by semester. The tool shows which IGETC areas, major requirements and minor requirements they fill. It covers Orange Coast College to UC Berkeley Applied Mathematics (Data Science cluster), with optional EECS and Data Science minors.</p><div class="row"><button class="b go" data-do="blankocc">I started at Orange Coast</button><button class="b" data-do="blank">I started at Berkeley</button></div></div>';return;}
+    $('#verdict').textContent='Plan your transfer and track your major';$('#detail').textContent='Add your college courses and see which transfer, major and minor requirements they already meet.';$('#meters').innerHTML='';$('#reqs').innerHTML='';
+    $('#terms').innerHTML='<div class="empty"><h3>Where did you start?</h3><p>You can change everything later. The planner covers Orange Coast College to UC Berkeley Applied Mathematics (Data Science cluster), with optional EECS and Data Science minors.</p><div class="row"><button class="b go" data-do="blankocc">I started at Orange Coast</button><button class="b" data-do="blank">I started at Berkeley</button></div></div>';return;}
   R=solve(p,S.set);X=solveTransfer(p,S.set);U=units(p,S.set.transfer);
   const C=college(), path=S.set.path, left=R.REQ.length-R.done, on=progs(), names=on.length===3?'your major and both minors':on.length===2?'your major and minor':'your major', miss=R.missing;
   $('#verdict').textContent=miss.length?`${miss.length} requirement${miss.length>1?'s':''} still need${miss.length>1?'':'s'} a course`:left?'This plan covers '+names:'You have finished '+names;

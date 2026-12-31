@@ -2,6 +2,8 @@
 
 A planner for students moving from a California community college to a university. Enter your courses by semester and it shows which transfer, major and minor requirements they already meet, and what is still open.
 
+**Use it: https://tpshadow11.github.io/major-college-assistance-ai/**
+
 It currently covers one route: **Orange Coast College to UC Berkeley, Applied Mathematics (Data Science cluster)**, with optional EECS and Data Science minors.
 
 ## Why
