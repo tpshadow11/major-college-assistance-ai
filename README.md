@@ -31,6 +31,8 @@ Then open http://localhost:8000.
 
 To put it online with GitHub Pages: Settings, Pages, deploy from the `main` branch, root folder.
 
+When you change a script, raise the `?v=` number on the script tags in `index.html` so returning visitors get the new files.
+
 ## Tests
 
 ```
